@@ -1,0 +1,10 @@
+{
+  "name": "reviewer-analyzer-tools",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "eslint": "9.39.4",
+    "eslint-plugin-security": "3.0.1",
+    "espree": "10.4.0"
+  }
+}

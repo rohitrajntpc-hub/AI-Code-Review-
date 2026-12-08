@@ -1,0 +1,32 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node and generated frontend output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Local outputs and editor settings
+backups/
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Native SQLite development database
+/backend/reviewer-local.db*

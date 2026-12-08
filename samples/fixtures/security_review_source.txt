@@ -1,0 +1,7 @@
+from flask import request
+
+
+def read_document():
+    filename = request.args.get("document")
+    with open(filename) as document:
+        return document.read(100)

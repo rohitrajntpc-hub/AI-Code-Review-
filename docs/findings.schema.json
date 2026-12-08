@@ -1,0 +1,386 @@
+{
+  "$defs": {
+    "EvidenceStep": {
+      "properties": {
+        "line": {
+          "minimum": 1,
+          "title": "Line",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "propagation",
+            "sink"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 160,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line",
+        "kind",
+        "label"
+      ],
+      "title": "EvidenceStep",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "before": {
+          "maxLength": 6000,
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "maxLength": 6000,
+          "title": "After",
+          "type": "string"
+        },
+        "explanation": {
+          "maxLength": 1000,
+          "title": "Explanation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after",
+        "explanation"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "FixCheck": {
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified",
+            "resolved",
+            "persists",
+            "inconclusive",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "new_findings": {
+          "default": 0,
+          "title": "New Findings",
+          "type": "integer"
+        },
+        "syntax": {
+          "default": "unavailable",
+          "enum": [
+            "valid",
+            "invalid",
+            "unavailable"
+          ],
+          "title": "Syntax",
+          "type": "string"
+        },
+        "executed_tests": {
+          "default": false,
+          "title": "Executed Tests",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "detail"
+      ],
+      "title": "FixCheck",
+      "type": "object"
+    },
+    "SecurityEvidence": {
+      "properties": {
+        "status": {
+          "enum": [
+            "traced",
+            "potential",
+            "pattern"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "cwe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cwe"
+        },
+        "owasp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Owasp"
+        },
+        "impact": {
+          "default": "",
+          "title": "Impact",
+          "type": "string"
+        },
+        "preconditions": {
+          "default": "",
+          "title": "Preconditions",
+          "type": "string"
+        },
+        "remediation": {
+          "default": "",
+          "title": "Remediation",
+          "type": "string"
+        },
+        "safe_example": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Safe Example"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/EvidenceStep"
+          },
+          "maxItems": 10,
+          "title": "Steps",
+          "type": "array"
+        },
+        "reachability": {
+          "anyOf": [
+            {
+              "enum": [
+                "from_main",
+                "not_seen_from_main",
+                "unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reachability"
+        },
+        "confidence_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence Basis"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "SecurityEvidence",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "static_analysis",
+        "ai"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "tool": {
+      "title": "Tool",
+      "type": "string"
+    },
+    "rule_id": {
+      "title": "Rule Id",
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "bug",
+        "security",
+        "performance",
+        "style",
+        "maintainability"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "line_start": {
+      "minimum": 1,
+      "title": "Line Start",
+      "type": "integer"
+    },
+    "line_end": {
+      "minimum": 1,
+      "title": "Line End",
+      "type": "integer"
+    },
+    "column": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Column"
+    },
+    "filename": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Filename"
+    },
+    "snippet": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Snippet"
+    },
+    "security": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SecurityEvidence"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "corroborated_by": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Corroborated By",
+      "type": "array"
+    },
+    "corroborating_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Corroborating Rules",
+      "type": "array"
+    },
+    "suggested_fix": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Fix"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "verification": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FixCheck"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "id",
+    "source",
+    "tool",
+    "rule_id",
+    "category",
+    "severity",
+    "title",
+    "description",
+    "line_start",
+    "line_end"
+  ],
+  "title": "Finding",
+  "type": "object"
+}

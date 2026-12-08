@@ -1,0 +1,1303 @@
+Phase 0 — Workspace
+D:\ai-code-reviewer
+    .editorconfig  NEW
+    .env.example  NEW
+    .gitattributes  NEW
+    .github/
+        workflows/
+            .gitkeep  NEW
+    .gitignore  NEW
+    backend/
+        alembic/
+            versions/
+                .gitkeep  NEW
+        app/
+            analyzers/
+                .gitkeep  NEW
+            api/
+                .gitkeep  NEW
+            core/
+                .gitkeep  NEW
+            llm/
+                .gitkeep  NEW
+            models/
+                .gitkeep  NEW
+            reports/
+                .gitkeep  NEW
+            schemas/
+                .gitkeep  NEW
+            services/
+                .gitkeep  NEW
+            tests/
+                .gitkeep  NEW
+    docker/
+        db/
+            init/
+                .gitkeep  NEW
+        nginx/
+            .gitkeep  NEW
+    docs/
+        .gitkeep  NEW
+    frontend/
+        src/
+            api/
+                .gitkeep  NEW
+            components/
+                .gitkeep  NEW
+            hooks/
+                .gitkeep  NEW
+            lib/
+                .gitkeep  NEW
+            pages/
+                .gitkeep  NEW
+            tests/
+                .gitkeep  NEW
+            types/
+                .gitkeep  NEW
+    LICENSE  NEW
+    README.md  NEW
+    samples/
+        cpp/
+            .gitkeep  NEW
+        fixtures/
+            .gitkeep  NEW
+        java/
+            .gitkeep  NEW
+        javascript/
+            .gitkeep  NEW
+        python/
+            .gitkeep  NEW
+    scripts/
+        setup-structure.ps1  NEW
+
+Phase 1 — Architecture and plan
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic/
+            versions/
+                .gitkeep
+        app/
+            analyzers/
+                .gitkeep
+            api/
+                .gitkeep
+            core/
+                .gitkeep
+            llm/
+                .gitkeep
+            models/
+                .gitkeep
+            reports/
+                .gitkeep
+            schemas/
+                .gitkeep
+            services/
+                .gitkeep
+            tests/
+                .gitkeep
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md  NEW
+        architecture.md  NEW
+        erd.md  NEW
+        findings.schema.json  NEW
+        threat-model.md  NEW
+    frontend/
+        src/
+            api/
+                .gitkeep
+            components/
+                .gitkeep
+            hooks/
+                .gitkeep
+            lib/
+                .gitkeep
+            pages/
+                .gitkeep
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 2 — Database
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini  NEW
+        alembic/
+            env.py  NEW
+            script.py.mako  NEW
+            versions/
+                .gitkeep
+                0001_initial.py  NEW
+                0002_analyzer_suffix.py  NEW
+        app/
+            analyzers/
+                .gitkeep
+            api/
+                .gitkeep
+            core/
+                .gitkeep
+            llm/
+                .gitkeep
+            models/
+                .gitkeep
+                db.py  NEW
+            reports/
+                .gitkeep
+            schemas/
+                .gitkeep
+            services/
+                .gitkeep
+            tests/
+                .gitkeep
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        src/
+            api/
+                .gitkeep
+            components/
+                .gitkeep
+            hooks/
+                .gitkeep
+            lib/
+                .gitkeep
+            pages/
+                .gitkeep
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 3 — Backend core
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        app/
+            analyzers/
+                .gitkeep
+            api/
+                .gitkeep
+                auth.py  NEW
+                dependencies.py  NEW
+                reviews.py  NEW
+            core/
+                .gitkeep
+                config.py  NEW
+                http.py  NEW
+                security.py  NEW
+            llm/
+                .gitkeep
+            main.py  NEW
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+            schemas/
+                .gitkeep
+                review.py  NEW
+            services/
+                .gitkeep
+            tests/
+                .gitkeep
+        pyproject.toml  NEW
+        requirements.txt  NEW
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        src/
+            api/
+                .gitkeep
+            components/
+                .gitkeep
+            hooks/
+                .gitkeep
+            lib/
+                .gitkeep
+            pages/
+                .gitkeep
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 4 — Analysis and AI
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml  NEW
+            eslint.config.mjs  NEW
+            javascript-benchmark.mjs  NEW
+            javascript-security.mjs  NEW
+            package-lock.json  NEW
+            package.json  NEW
+            pmd.xml  NEW
+            round5-batch.mjs  NEW
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py  NEW
+                credentials.py  NEW
+                limits.py  NEW
+                native_security.py  NEW
+                python_security.py  NEW
+                runner.py  NEW
+                security_rules.py  NEW
+                worker.py  NEW
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py  NEW
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py  NEW
+                scoring.py  NEW
+            tests/
+                .gitkeep
+        pyproject.toml
+        requirements.txt
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        src/
+            api/
+                .gitkeep
+            components/
+                .gitkeep
+            hooks/
+                .gitkeep
+            lib/
+                .gitkeep
+            pages/
+                .gitkeep
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 5 — Reports
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml
+            eslint.config.mjs
+            javascript-benchmark.mjs
+            javascript-security.mjs
+            package-lock.json
+            package.json
+            pmd.xml
+            round5-batch.mjs
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py
+                credentials.py
+                limits.py
+                native_security.py
+                python_security.py
+                runner.py
+                security_rules.py
+                worker.py
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+                export.py  NEW
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py
+                scoring.py
+            tests/
+                .gitkeep
+        pyproject.toml
+        requirements.txt
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        src/
+            api/
+                .gitkeep
+            components/
+                .gitkeep
+            hooks/
+                .gitkeep
+            lib/
+                .gitkeep
+            pages/
+                .gitkeep
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 6 — Frontend
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml
+            eslint.config.mjs
+            javascript-benchmark.mjs
+            javascript-security.mjs
+            package-lock.json
+            package.json
+            pmd.xml
+            round5-batch.mjs
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py
+                credentials.py
+                limits.py
+                native_security.py
+                python_security.py
+                runner.py
+                security_rules.py
+                worker.py
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+                export.py
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py
+                scoring.py
+            tests/
+                .gitkeep
+        pyproject.toml
+        requirements.txt
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        index.html  NEW
+        package-lock.json  NEW
+        package.json  NEW
+        postcss.config.cjs  NEW
+        public/
+            round5-summary.json  NEW
+        src/
+            api/
+                .gitkeep
+                client.ts  NEW
+            App.tsx  NEW
+            components/
+                .gitkeep
+                Diff.tsx  NEW
+                ui.tsx  NEW
+            hooks/
+                .gitkeep
+                notice.tsx  NEW
+                theme.ts  NEW
+            lib/
+                .gitkeep
+                format.ts  NEW
+            main.tsx  NEW
+            pages/
+                .gitkeep
+                Account.tsx  NEW
+                Auth.tsx  NEW
+                BenchmarkRuns.tsx  NEW
+                Dashboard.tsx  NEW
+                History.tsx  NEW
+                NewReview.tsx  NEW
+                ReviewDetail.tsx  NEW
+            style.css  NEW
+            tests/
+                .gitkeep
+            types/
+                .gitkeep
+                review.ts  NEW
+        tailwind.config.cjs  NEW
+        tsconfig.json  NEW
+        vite.config.ts  NEW
+    LICENSE
+    README.md
+    samples/
+        cpp/
+            .gitkeep
+        fixtures/
+            .gitkeep
+        java/
+            .gitkeep
+        javascript/
+            .gitkeep
+        python/
+            .gitkeep
+    scripts/
+        setup-structure.ps1
+
+Phase 7 — Tests
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+    .gitignore
+    backend/
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml
+            eslint.config.mjs
+            javascript-benchmark.mjs
+            javascript-security.mjs
+            package-lock.json
+            package.json
+            pmd.xml
+            round5-batch.mjs
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py
+                credentials.py
+                limits.py
+                native_security.py
+                python_security.py
+                runner.py
+                security_rules.py
+                worker.py
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+                export.py
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py
+                scoring.py
+            tests/
+                .gitkeep
+                five_language_benchmark.py  NEW
+                round5_corpus.py  NEW
+                round5_export.py  NEW
+                round5_pipeline.py  NEW
+                round5_progress.py  NEW
+                round5_runner.py  NEW
+                security_corpus.py  NEW
+                test_analysis.py  NEW
+                test_api.py  NEW
+                test_multilanguage.py  NEW
+                test_round5.py  NEW
+                test_security_review.py  NEW
+        pyproject.toml
+        requirements-dev.txt  NEW
+        requirements.txt
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        index.html
+        package-lock.json
+        package.json
+        postcss.config.cjs
+        public/
+            round5-summary.json
+        src/
+            api/
+                .gitkeep
+                client.ts
+            App.tsx
+            components/
+                .gitkeep
+                Diff.tsx
+                ui.tsx
+            hooks/
+                .gitkeep
+                notice.tsx
+                theme.ts
+            lib/
+                .gitkeep
+                format.ts
+            main.tsx
+            pages/
+                .gitkeep
+                Account.tsx
+                Auth.tsx
+                BenchmarkRuns.tsx
+                Dashboard.tsx
+                History.tsx
+                NewReview.tsx
+                ReviewDetail.tsx
+            style.css
+            tests/
+                .gitkeep
+                setup.ts  NEW
+                workspace.test.tsx  NEW
+            types/
+                .gitkeep
+                review.ts
+        tailwind.config.cjs
+        tsconfig.json
+        vite.config.ts
+    LICENSE
+    README.md
+    samples/
+        c/
+            clean.c  NEW
+            review.c  NEW
+        cpp/
+            .gitkeep
+            clean.cpp  NEW
+            review.cpp  NEW
+        fixtures/
+            .gitkeep
+            ai-review.json  NEW
+            security_review_source.txt  NEW
+        java/
+            .gitkeep
+            Clean.java  NEW
+            Review.java  NEW
+        javascript/
+            .gitkeep
+            review.js  NEW
+        python/
+            .gitkeep
+            clean.py  NEW
+            review.py  NEW
+    scripts/
+        run-tests.ps1  NEW
+        setup-structure.ps1
+        smoke.ps1  NEW
+
+Phase 8 — Docker and deployment
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example  CHANGED
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+            ci.yml  NEW
+    .gitignore
+    backend/
+        .dockerignore  NEW
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml
+            eslint.config.mjs
+            javascript-benchmark.mjs
+            javascript-security.mjs
+            package-lock.json
+            package.json
+            pmd.xml
+            round5-batch.mjs
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py
+                credentials.py
+                limits.py
+                native_security.py
+                python_security.py
+                runner.py
+                security_rules.py
+                worker.py
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+                export.py
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py
+                scoring.py
+            tests/
+                .gitkeep
+                five_language_benchmark.py
+                round5_corpus.py
+                round5_export.py
+                round5_pipeline.py
+                round5_progress.py
+                round5_runner.py
+                security_corpus.py
+                test_analysis.py
+                test_api.py
+                test_multilanguage.py
+                test_round5.py
+                test_security_review.py
+        docker-entrypoint.sh  NEW
+        Dockerfile  NEW
+        pyproject.toml
+        requirements-dev.txt
+        requirements.txt
+    docker-compose.yml  NEW
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        deployment.md  NEW
+        erd.md
+        findings.schema.json
+        threat-model.md
+    frontend/
+        .dockerignore  NEW
+        Dockerfile  NEW
+        index.html
+        nginx.conf  NEW
+        package-lock.json
+        package.json
+        postcss.config.cjs
+        public/
+            round5-summary.json
+        src/
+            api/
+                .gitkeep
+                client.ts
+            App.tsx
+            components/
+                .gitkeep
+                Diff.tsx
+                ui.tsx
+            hooks/
+                .gitkeep
+                notice.tsx
+                theme.ts
+            lib/
+                .gitkeep
+                format.ts
+            main.tsx
+            pages/
+                .gitkeep
+                Account.tsx
+                Auth.tsx
+                BenchmarkRuns.tsx
+                Dashboard.tsx
+                History.tsx
+                NewReview.tsx
+                ReviewDetail.tsx
+            style.css
+            tests/
+                .gitkeep
+                setup.ts
+                workspace.test.tsx
+            types/
+                .gitkeep
+                review.ts
+        tailwind.config.cjs
+        tsconfig.json
+        vite.config.ts
+    LICENSE
+    README.md
+    samples/
+        c/
+            clean.c
+            review.c
+        cpp/
+            .gitkeep
+            clean.cpp
+            review.cpp
+        fixtures/
+            .gitkeep
+            ai-review.json
+            security_review_source.txt
+        java/
+            .gitkeep
+            Clean.java
+            Review.java
+        javascript/
+            .gitkeep
+            review.js
+        python/
+            .gitkeep
+            clean.py
+            review.py
+    scripts/
+        backup-db.ps1  NEW
+        db-migrate.ps1  NEW
+        dev-start.ps1  NEW
+        run-tests.ps1
+        setup-structure.ps1
+        smoke.ps1
+
+Phase 9 — Handoff
+D:\ai-code-reviewer
+    .editorconfig
+    .env.example
+    .gitattributes
+    .github/
+        workflows/
+            .gitkeep
+            ci.yml
+    .gitignore  CHANGED
+    backend/
+        .dockerignore
+        alembic.ini
+        alembic/
+            env.py
+            script.py.mako
+            versions/
+                .gitkeep
+                0001_initial.py
+                0002_analyzer_suffix.py
+        analyzer-config/
+            bandit.yaml
+            eslint.config.mjs
+            javascript-benchmark.mjs
+            javascript-security.mjs
+            package-lock.json
+            package.json
+            pmd.xml
+            round5-batch.mjs
+        app/
+            analyzers/
+                .gitkeep
+                adapters.py
+                credentials.py
+                limits.py
+                native_security.py
+                python_security.py
+                runner.py
+                security_rules.py
+                worker.py
+            api/
+                .gitkeep
+                auth.py
+                dependencies.py
+                reviews.py
+            core/
+                .gitkeep
+                config.py
+                http.py
+                security.py
+            llm/
+                .gitkeep
+                provider.py
+            main.py
+            models/
+                .gitkeep
+                db.py
+            reports/
+                .gitkeep
+                export.py
+            schemas/
+                .gitkeep
+                review.py
+            services/
+                .gitkeep
+                reviews.py
+                scoring.py
+            tests/
+                .gitkeep
+                five_language_benchmark.py
+                round5_corpus.py
+                round5_export.py
+                round5_pipeline.py
+                round5_progress.py
+                round5_runner.py
+                security_corpus.py
+                test_analysis.py
+                test_api.py
+                test_multilanguage.py
+                test_round5.py
+                test_security_review.py
+        docker-entrypoint.sh
+        Dockerfile
+        pyproject.toml
+        requirements-dev.txt
+        requirements.txt
+    CONTRIBUTING.md  NEW
+    docker-compose.yml
+    docker/
+        db/
+            init/
+                .gitkeep
+        nginx/
+            .gitkeep
+    docs/
+        .gitkeep
+        api-contract.md
+        architecture.md
+        audit.md  NEW
+        deployment.md
+        erd.md
+        findings.schema.json
+        five-language-validation.md  NEW
+        multilanguage-validation.md  NEW
+        repo-tree.txt  NEW
+        round5-validation.md  NEW
+        security-accuracy-validation.md  NEW
+        security-review-upgrade.md  NEW
+        threat-model.md
+        verification.md  NEW
+    frontend/
+        .dockerignore
+        Dockerfile
+        index.html
+        nginx.conf
+        package-lock.json
+        package.json
+        postcss.config.cjs
+        public/
+            round5-summary.json
+        src/
+            api/
+                .gitkeep
+                client.ts
+            App.tsx
+            components/
+                .gitkeep
+                Diff.tsx
+                ui.tsx
+            hooks/
+                .gitkeep
+                notice.tsx
+                theme.ts
+            lib/
+                .gitkeep
+                format.ts
+            main.tsx
+            pages/
+                .gitkeep
+                Account.tsx
+                Auth.tsx
+                BenchmarkRuns.tsx
+                Dashboard.tsx
+                History.tsx
+                NewReview.tsx
+                ReviewDetail.tsx
+            style.css
+            tests/
+                .gitkeep
+                setup.ts
+                workspace.test.tsx
+            types/
+                .gitkeep
+                review.ts
+        tailwind.config.cjs
+        tsconfig.json
+        vite.config.ts
+    IMPROVEMENT_AUDIT.md  NEW
+    IMPROVEMENT_REPORT.md  NEW
+    LICENSE  CHANGED
+    README.md  CHANGED
+    samples/
+        c/
+            clean.c
+            review.c
+        cpp/
+            .gitkeep
+            clean.cpp
+            review.cpp
+        fixtures/
+            .gitkeep
+            ai-review.json
+            security_review_source.txt
+        java/
+            .gitkeep
+            Clean.java
+            Review.java
+        javascript/
+            .gitkeep
+            review.js
+        python/
+            .gitkeep
+            clean.py
+            review.py
+    scripts/
+        backup-db.ps1
+        db-migrate.ps1
+        dev-start.ps1
+        run-tests.ps1
+        setup-structure.ps1  CHANGED
+        smoke.ps1
+    SECURITY.md  NEW
+    tests/
+        benchmarks/
+            evaluate_original.py  NEW
+            javascript/
+                secure/
+                    branch.js  NEW
+                    cleartext.js  NEW
+                    command.js  NEW
+                    component.jsx  NEW
+                    cors.js  NEW
+                    credential.js  NEW
+                    deserialization.js  NEW
+                    dynamic-module.js  NEW
+                    eval.js  NEW
+                    exposure.js  NEW
+                    function-constructor.js  NEW
+                    headers.js  NEW
+                    jwt.js  NEW
+                    nosql.js  NEW
+                    path.js  NEW
+                    prototype.js  NEW
+                    random.js  NEW
+                    redirect.js  NEW
+                    redos.js  NEW
+                    server-origin.js  NEW
+                    shadowed-location.js  NEW
+                    spawn-shell.js  NEW
+                    sql.js  NEW
+                    ssrf-mutation.js  NEW
+                    ssrf-redirect.js  NEW
+                    ssrf.js  NEW
+                    upload.js  NEW
+                    xss-adjacent.js  NEW
+                    xss-dom.js  NEW
+                    xss-reflected.js  NEW
+                vulnerable/
+                    branch.js  NEW
+                    cleartext.js  NEW
+                    command.js  NEW
+                    component.jsx  NEW
+                    cors.js  NEW
+                    credential.js  NEW
+                    deserialization.js  NEW
+                    dynamic-module.js  NEW
+                    eval.js  NEW
+                    exposure.js  NEW
+                    function-constructor.js  NEW
+                    headers.js  NEW
+                    jwt.js  NEW
+                    nosql.js  NEW
+                    path.js  NEW
+                    prototype.js  NEW
+                    random.js  NEW
+                    redirect.js  NEW
+                    redos.js  NEW
+                    server-origin.js  NEW
+                    shadowed-location.js  NEW
+                    spawn-shell.js  NEW
+                    sql.js  NEW
+                    ssrf-mutation.js  NEW
+                    ssrf-redirect.js  NEW
+                    ssrf.js  NEW
+                    upload.js  NEW
+                    xss-adjacent.js  NEW
+                    xss-dom.js  NEW
+                    xss-reflected.js  NEW
+            original-ground-truth.json  NEW
+            pipeline.py  NEW
+            scan_original.py  NEW

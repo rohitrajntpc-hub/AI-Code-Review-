@@ -1,0 +1,41 @@
+{
+  "explanation": "Returns a constant value.",
+  "performance": "Constant time for the function shown.",
+  "tests": "def test_answer():\n    assert answer() == 42\n",
+  "findings": [
+    {
+      "rule_id": "unused-assignment",
+      "category": "style",
+      "severity": "low",
+      "confidence": 0.9,
+      "title": "Unused local variable",
+      "description": "This assignment can be removed.",
+      "line_start": 2,
+      "line_end": 2,
+      "cwe": null,
+      "impact": null,
+      "preconditions": null,
+      "remediation": null,
+      "suggested_fix": {
+        "before": "    temp = 1",
+        "after": "",
+        "explanation": "Remove the unused assignment."
+      }
+    },
+    {
+      "rule_id": "outside-source",
+      "category": "bug",
+      "severity": "medium",
+      "confidence": 0.9,
+      "title": "Invalid line",
+      "description": "The application should discard this fixture entry.",
+      "line_start": 999,
+      "line_end": 999,
+      "cwe": null,
+      "impact": null,
+      "preconditions": null,
+      "remediation": null,
+      "suggested_fix": null
+    }
+  ]
+}

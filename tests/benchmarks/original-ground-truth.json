@@ -1,0 +1,369 @@
+{
+  "python_vulnerable.py": [
+    {
+      "category": "credential",
+      "lines": [
+        9
+      ],
+      "rules": [
+        "flow-credential",
+        "B105"
+      ]
+    },
+    {
+      "category": "sql",
+      "lines": [
+        15
+      ],
+      "rules": [
+        "flow-sql"
+      ]
+    },
+    {
+      "category": "shell",
+      "lines": [
+        19
+      ],
+      "rules": [
+        "flow-shell"
+      ]
+    },
+    {
+      "category": "deserialize",
+      "lines": [
+        23
+      ],
+      "rules": [
+        "flow-deserialize"
+      ]
+    },
+    {
+      "category": "ssrf",
+      "lines": [
+        27
+      ],
+      "rules": [
+        "flow-ssrf"
+      ]
+    },
+    {
+      "category": "path",
+      "lines": [
+        33
+      ],
+      "rules": [
+        "flow-path"
+      ]
+    },
+    {
+      "category": "random",
+      "lines": [
+        37
+      ],
+      "rules": [
+        "flow-random",
+        "B311"
+      ]
+    },
+    {
+      "category": "logging",
+      "lines": [
+        41
+      ],
+      "rules": [
+        "flow-logging"
+      ]
+    }
+  ],
+  "python_secure.py": [],
+  "c_vulnerable.c": [
+    {
+      "category": "credential",
+      "lines": [
+        5
+      ],
+      "rules": [
+        "C-CREDENTIAL"
+      ]
+    },
+    {
+      "category": "unsafe-input",
+      "lines": [
+        14
+      ],
+      "rules": [
+        "C-UNSAFE-INPUT",
+        "invalidscanf"
+      ]
+    },
+    {
+      "category": "unsafe-copy",
+      "lines": [
+        18
+      ],
+      "rules": [
+        "C-UNSAFE-COPY"
+      ]
+    },
+    {
+      "category": "format",
+      "lines": [
+        21
+      ],
+      "rules": [
+        "C-FORMAT"
+      ]
+    },
+    {
+      "category": "divide",
+      "lines": [
+        26
+      ],
+      "rules": [
+        "C-DIVIDE",
+        "zerodiv"
+      ]
+    },
+    {
+      "category": "shell",
+      "lines": [
+        30
+      ],
+      "rules": [
+        "C-SHELL"
+      ]
+    }
+  ],
+  "c_secure.c": [],
+  "cpp_vulnerable.cpp": [
+    {
+      "category": "credential",
+      "lines": [
+        7
+      ],
+      "rules": [
+        "CPP-CREDENTIAL"
+      ]
+    },
+    {
+      "category": "unsafe-copy",
+      "lines": [
+        17
+      ],
+      "rules": [
+        "CPP-UNSAFE-COPY"
+      ]
+    },
+    {
+      "category": "format",
+      "lines": [
+        20
+      ],
+      "rules": [
+        "CPP-FORMAT"
+      ]
+    },
+    {
+      "category": "shell",
+      "lines": [
+        24
+      ],
+      "rules": [
+        "CPP-SHELL"
+      ]
+    },
+    {
+      "category": "free",
+      "lines": [
+        31
+      ],
+      "rules": [
+        "doubleFree",
+        "deallocuse"
+      ]
+    },
+    {
+      "category": "divide",
+      "lines": [
+        27
+      ],
+      "rules": [
+        "CPP-DIVIDE",
+        "zerodiv"
+      ]
+    },
+    {
+      "category": "unsafe-input",
+      "lines": [
+        14
+      ],
+      "rules": [
+        "CPP-UNSAFE-INPUT"
+      ]
+    },
+    {
+      "category": "logging",
+      "lines": [
+        34
+      ],
+      "rules": [
+        "CPP-LOGGING"
+      ]
+    }
+  ],
+  "cpp_secure.cpp": [],
+  "java_vulnerable.java": [
+    {
+      "category": "credential",
+      "lines": [
+        8,
+        9
+      ],
+      "rules": [
+        "JAVA-CREDENTIAL"
+      ]
+    },
+    {
+      "category": "sql",
+      "lines": [
+        15
+      ],
+      "rules": [
+        "JAVA-SQL"
+      ]
+    },
+    {
+      "category": "deserialize",
+      "lines": [
+        20
+      ],
+      "rules": [
+        "JAVA-DESERIALIZE"
+      ]
+    },
+    {
+      "category": "shell",
+      "lines": [
+        25
+      ],
+      "rules": [
+        "JAVA-SHELL"
+      ]
+    },
+    {
+      "category": "random",
+      "lines": [
+        30
+      ],
+      "rules": [
+        "JAVA-RANDOM"
+      ]
+    },
+    {
+      "category": "path",
+      "lines": [
+        35
+      ],
+      "rules": [
+        "JAVA-FILE-PATH"
+      ]
+    },
+    {
+      "category": "logging",
+      "lines": [
+        39
+      ],
+      "rules": [
+        "JAVA-LOGGING"
+      ]
+    }
+  ],
+  "java_secure.java": [],
+  "javascript_vulnerable.js": [
+    {
+      "category": "credential",
+      "lines": [
+        6
+      ],
+      "rules": [
+        "JS-CREDENTIAL"
+      ]
+    },
+    {
+      "category": "xss",
+      "lines": [
+        10
+      ],
+      "rules": [
+        "JS-DOM-XSS"
+      ]
+    },
+    {
+      "category": "eval",
+      "lines": [
+        15
+      ],
+      "rules": [
+        "JS-EVAL",
+        "security/detect-eval-with-expression"
+      ]
+    },
+    {
+      "category": "shell",
+      "lines": [
+        20
+      ],
+      "rules": [
+        "JS-COMMAND"
+      ]
+    },
+    {
+      "category": "path",
+      "lines": [
+        25
+      ],
+      "rules": [
+        "JS-PATH",
+        "security/detect-non-literal-fs-filename"
+      ]
+    },
+    {
+      "category": "ssrf",
+      "lines": [
+        30
+      ],
+      "rules": [
+        "JS-SSRF"
+      ]
+    },
+    {
+      "category": "random",
+      "lines": [
+        35
+      ],
+      "rules": [
+        "JS-RANDOM"
+      ]
+    },
+    {
+      "category": "prototype",
+      "lines": [
+        42,
+        44
+      ],
+      "rules": [
+        "JS-PROTOTYPE"
+      ]
+    },
+    {
+      "category": "logging",
+      "lines": [
+        52
+      ],
+      "rules": [
+        "JS-EXPOSURE"
+      ]
+    }
+  ],
+  "javascript_secure.js": []
+}

@@ -1,0 +1,115 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-code_reviewer}
+      POSTGRES_USER: ${POSTGRES_USER:-code_reviewer}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/dev-start.ps1 or set POSTGRES_PASSWORD}
+      TZ: UTC
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    restart: unless-stopped
+
+  analyzer:
+    build:
+      context: ./backend
+      target: analyzer
+    networks: [analysis]
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 2
+    pids_limit: 128
+    init: true
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8100/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      target: api
+    depends_on:
+      db:
+        condition: service_healthy
+      analyzer:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_DB: ${POSTGRES_DB:-code_reviewer}
+      POSTGRES_USER: ${POSTGRES_USER:-code_reviewer}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Run scripts/dev-start.ps1 or set JWT_SECRET_KEY}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      LLM_PROVIDER: ${LLM_PROVIDER:-disabled}
+      AI_BUDGET_SECONDS: ${AI_BUDGET_SECONDS:-120}
+      LLM_MODEL: ${LLM_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-200000}
+      REVIEW_CONCURRENCY: ${REVIEW_CONCURRENCY:-2}
+      ANALYZER_URL: http://analyzer:8100
+      ANALYZER_TIMEOUT: ${ANALYZER_TIMEOUT:-45}
+      FORWARDED_ALLOW_IPS: ${FRONTEND_PROXY_IP:-172.29.221.10}
+    networks: [edge, database, analysis]
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=48m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 160
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+    networks:
+      edge:
+        ipv4_address: ${FRONTEND_PROXY_IP:-172.29.221.10}
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=16m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/ready"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    restart: unless-stopped
+
+networks:
+  edge:
+    ipam:
+      config:
+        - subnet: ${EDGE_SUBNET:-172.29.221.0/24}
+  database:
+    internal: true
+  analysis:
+    internal: true
+
+volumes:
+  postgres_data:
